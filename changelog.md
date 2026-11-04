@@ -1,3 +1,7 @@
+## 1.1.6
+
+- Updated scraper branding and release version for AKL Revival.
+
 ## 1.1.5
 
 - Handle the AKL update-settings command without displaying the scraper help dialog.
