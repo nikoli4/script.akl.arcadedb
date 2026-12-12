@@ -263,15 +263,18 @@ class ArcadeDB(Scraper):
         return all_asset_list
     
     def _get_asset_simple(self, data_dic, asset_ID, title_str, key):
-        if key in data_dic:
-            asset_data = self._new_assetdata_dic()
-            asset_data['asset_ID'] = asset_ID
-            asset_data['display_name'] = title_str
-            asset_data['url_thumb'] = data_dic[key]
-            asset_data['url'] = data_dic[key]
-            return asset_data
-        else:
+        url = data_dic.get(key)
+
+        # ArcadeDB returns empty strings for unavailable artwork.
+        if not isinstance(url, str) or not url.strip():
             return None
+
+        asset_data = self._new_assetdata_dic()
+        asset_data['asset_ID'] = asset_ID
+        asset_data['display_name'] = title_str
+        asset_data['url_thumb'] = url
+        asset_data['url'] = url
+        return asset_data
 
     # No need for URL cleaning in ArcadeDB.
     def _clean_URL_for_log(self, url): return url

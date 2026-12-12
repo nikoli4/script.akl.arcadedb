@@ -1,3 +1,10 @@
+## 1.1.7
+
+- Added bulk ROM scraping support.
+- Integrated shared bulk scraper execution and result handling.
+- Corrected handling of empty and unavailable artwork URLs.
+- Updated the AKL Library Module dependency to 1.4.6.
+
 ## 1.1.6
 
 - Updated scraper branding and release version for AKL Revival.
